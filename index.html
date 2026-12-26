@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pink" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Yogu's Vault</title>
+<meta name="description" content="Yogu's Vault — your memories, safely yours. A private vault for your own photos and videos.">
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<script src="assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/gallery.css">
+<link rel="stylesheet" href="assets/css/auth.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+<main id="page" class="page">
+  <section class="row g-4 mb-4">
+    <div class="col-xl-8">
+      <div class="hero glass h-100" data-aos="fade-up">
+        <div class="hero-art" aria-hidden="true">
+          <i class="sphere a1"></i><i class="sphere glassy a2"></i><i class="sphere a3"></i>
+          <svg viewBox="0 0 100 110"><polygon points="50,2 96,28 96,82 50,108 4,82 4,28" fill="url(#gP)"/><polygon points="50,2 96,28 50,54 4,28" fill="var(--hl)" opacity=".55"/><polygon points="50,54 96,28 96,82 50,108" fill="var(--deep)" opacity=".4"/></svg>
+        </div>
+        <span class="badge-v mb-3" style="width:fit-content"><i class="fa-solid fa-shield-halved"></i>Private &amp; yours</span>
+        <h2 id="hero-t">Welcome back.</h2>
+        <p id="hero-p">Your vault is ready.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn-v btn-grad" href="uploads.html"><i class="fa-solid fa-arrow-up-from-bracket"></i>Upload memories</a>
+          <a class="btn-v btn-glass" href="memories.html"><i class="fa-solid fa-wand-magic-sparkles"></i>Open memories</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="glass card-g h-100" data-aos="fade-up" data-aos-delay="80">
+        <div class="sec-head"><h3>Storage</h3><a class="more" href="storage.html">Details <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div id="ring"></div>
+        <p id="ring-text" class="text-center mt-3"></p>
+        <div class="legend justify-content-center" id="ring-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4 mb-4">
+    <div class="col-lg-7">
+      <div class="glass card-g mb-4" data-aos="fade-up">
+        <div class="sec-head"><h3>Recent uploads</h3><a class="more" href="recent.html">See all <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="thumb-strip" id="recent-up"></div>
+      </div>
+      <div class="sec-head" data-aos="fade-up"><h3>Recent albums</h3><a class="more" href="albums.html">All albums <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="row g-3" id="recent-albums" data-aos="fade-up"></div>
+    </div>
+    <div class="col-lg-5">
+      <div class="row g-3 mb-4" id="kpis"></div>
+      <div data-aos="fade-up" data-aos-delay="100" id="memory"></div>
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-4">
+      <div class="glass card-g h-100" data-aos="fade-up">
+        <div class="sec-head"><h3>Quick upload</h3><a class="more" href="uploads.html">Upload center</a></div>
+        <div class="dropzone" id="drop" role="button" tabindex="0" aria-label="Drop photos or videos here, or press Enter to browse">
+          <div class="dz-ico"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <b class="d-block">Drop photos &amp; videos</b>
+          <span class="muted t-sm">or click to browse your device</span>
+          <input type="file" id="file" multiple accept="image/*,video/*" hidden>
+        </div>
+        <p class="muted t-xs mt-2 mb-3"><i class="fa-solid fa-circle-info me-1"></i>Demo: files are processed in your browser only. Nothing is sent anywhere.</p>
+        <div id="up-list"></div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="glass card-g mb-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="sec-head"><h3>Library growth</h3><div class="legend"><span><i class="lg-1"></i>Photos</span><span><i class="lg-2"></i>Videos</span></div></div>
+        <div class="chart-box" id="usage"></div>
+      </div>
+      <div class="glass card-g" data-aos="fade-up" data-aos-delay="120">
+        <div class="sec-head"><h3>Activity</h3><span class="badge-v">Latest</span></div>
+        <ul class="timeline" id="timeline"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pink" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Yogu's Vault</title>
+<meta name="description" content="Profile, password, themes and backup preferences.">
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<script src="assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/gallery.css">
+<link rel="stylesheet" href="assets/css/auth.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="settings" data-title="Settings">
+<main id="page" class="page">
+  <div class="pagehead"><div><h2>Settings</h2><p>Make Yogu's Vault feel like yours.</p></div></div>
+  <div class="row g-4">
+    <div class="col-xl-7">
+      <section class="glass card-g mb-4" data-aos="fade-up" aria-labelledby="h-prof">
+        <div class="sec-head"><h3 id="h-prof">Profile</h3></div>
+        <div class="d-flex align-items-center gap-4 flex-wrap mb-4">
+          <span class="avatar av-big" data-avatar aria-hidden="true"></span>
+          <div>
+            <div class="d-flex gap-2 flex-wrap mb-3"><button class="btn-v btn-glass sm" id="av-upload" type="button"><i class="fa-solid fa-image"></i>Upload photo</button><button class="btn-v btn-danger-soft sm" id="av-remove" type="button">Remove</button><input type="file" id="av-file" accept="image/*" hidden></div>
+            <div class="muted t-xs mb-2">Or pick a style</div>
+            <div class="av-pick" id="av-pick"></div>
+          </div>
+        </div>
+        <form id="profile-form" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6 field mb-0"><label for="s-name">Display name</label><input class="inp" id="s-name" maxlength="30" autocomplete="name"><div class="f-err" id="e-name"></div></div>
+            <div class="col-md-6 field mb-0"><label for="s-email">Email</label><input class="inp" id="s-email" type="email" autocomplete="email"><div class="f-err" id="e-email"></div></div>
+          </div>
+          <button class="btn-v btn-grad mt-3" type="submit"><i class="fa-solid fa-floppy-disk"></i>Save profile</button>
+        </form>
+      </section>
+      <section class="glass card-g mb-4" data-aos="fade-up" aria-labelledby="h-pw">
+        <div class="sec-head"><h3 id="h-pw">Password</h3><span class="badge-v">Demo</span></div>
+        <form id="pw-form" novalidate>
+          <div class="field"><label for="pw-cur">Current password</label><input class="inp" id="pw-cur" type="password" autocomplete="current-password"><div class="f-err" id="e-cur"></div></div>
+          <div class="row g-3">
+            <div class="col-md-6 field"><label for="pw-new">New password</label><input class="inp" id="pw-new" type="password" autocomplete="new-password"><div class="strength" id="pw-str"><span></span></div><div class="muted t-xs mt-1" id="pw-hint"></div><div class="f-err" id="e-new"></div></div>
+            <div class="col-md-6 field"><label for="pw-rep">Confirm new password</label><input class="inp" id="pw-rep" type="password" autocomplete="new-password"><div class="f-err" id="e-rep"></div></div>
+          </div>
+          <button class="btn-v btn-grad" type="submit"><i class="fa-solid fa-key"></i>Update password</button>
+        </form>
+      </section>
+      <section class="glass card-g" data-aos="fade-up" aria-labelledby="h-vault">
+        <div class="sec-head"><h3 id="h-vault">Private vault</h3><span class="badge-v">UI demo</span></div>
+        <div class="set-row"><div class="grow"><b>Auto-lock after inactivity</b><span class="muted t-sm">The vault locks itself when you stop interacting.</span></div>
+          <select class="inp" style="width:auto" data-pref="autoLock" data-num="1" aria-label="Auto-lock time"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></div>
+        <form id="pin-form" class="pt-3" novalidate>
+          <div class="row g-3"><div class="col-sm-6 field mb-0"><label for="pin-cur">Current PIN</label><input class="inp" id="pin-cur" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></div>
+          <div class="col-sm-6 field mb-0"><label for="pin-new">New 4-digit PIN</label><input class="inp" id="pin-new" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+          <div class="f-err" id="e-pin"></div>
+          <button class="btn-v btn-glass mt-3" type="submit"><i class="fa-solid fa-lock"></i>Change PIN</button>
+          <p class="muted t-xs mt-2">The PIN is stored as plain text in this browser. There is no real encryption.</p>
+        </form>
+      </section>
+    </div>
+    <div class="col-xl-5">
+      <section class="glass card-g mb-4" data-aos="fade-up" aria-labelledby="h-app">
+        <div class="sec-head"><h3 id="h-app">Appearance</h3></div>
+        <div class="row g-3 mb-3">
+          <div class="col-6"><button class="theme-card" data-theme-pick="violet"><div class="tprev"></div><b class="fw-500">Royal Violet</b></button></div>
+          <div class="col-6"><button class="theme-card" data-theme-pick="wine"><div class="tprev"></div><b class="fw-500">Burgundy Wine</b></button></div>
+          <div class="col-6"><button class="theme-card" data-theme-pick="ocean"><div class="tprev"></div><b class="fw-500">Sapphire Ocean</b></button></div>
+          <div class="col-6"><button class="theme-card" data-theme-pick="pink"><div class="tprev"></div><b class="fw-500">Blossom Pink</b></button></div>
+        </div>
+        <div class="set-row"><div class="grow"><b>Color mode</b><span class="muted t-sm">Light or dark, saved on this device.</span></div>
+          <div class="seg" role="group" aria-label="Color mode"><button data-mode-pick="light"><i class="fa-solid fa-sun me-1"></i>Light</button><button data-mode-pick="dark"><i class="fa-solid fa-moon me-1"></i>Dark</button></div></div>
+      </section>
+      <section class="glass card-g mb-4" data-aos="fade-up" aria-labelledby="h-bk">
+        <div class="sec-head"><h3 id="h-bk">Backup preferences</h3><span class="badge-v">Preferences only</span></div>
+        <div class="set-row"><div class="grow"><b>Automatic backup</b><span class="muted t-sm">Keep new items backed up</span></div><label class="switch"><input type="checkbox" data-pref="autoBackup" aria-label="Automatic backup"><span></span></label></div>
+        <div class="set-row"><div class="grow"><b>Wi-Fi only</b><span class="muted t-sm">Save mobile data</span></div><label class="switch"><input type="checkbox" data-pref="wifiOnly" aria-label="Wi-Fi only"><span></span></label></div>
+        <div class="set-row"><div class="grow"><b>Include videos</b><span class="muted t-sm">Videos use more space</span></div><label class="switch"><input type="checkbox" data-pref="includeVideos" aria-label="Include videos"><span></span></label></div>
+        <div class="set-row"><div class="grow"><b>Frequency</b></div><select class="inp" style="width:auto" data-pref="frequency" aria-label="Backup frequency"><option value="realtime">As it happens</option><option value="daily">Daily</option><option value="weekly">Weekly</option></select></div>
+        <div class="set-row"><div class="grow"><b>Quality</b></div><select class="inp" style="width:auto" data-pref="quality" aria-label="Backup quality"><option value="original">Original</option><option value="high">High</option><option value="saver">Storage saver</option></select></div>
+        <p class="muted t-xs mt-2 mb-0">This demo doesn't back anything up — these choices are just saved locally.</p>
+      </section>
+      <section class="glass card-g" data-aos="fade-up" aria-labelledby="h-reset">
+        <div class="sec-head"><h3 id="h-reset">Demo data</h3></div>
+        <p class="muted mb-3">Restore the original sample photos, albums and settings. Anything you added will be removed.</p>
+        <button class="btn-v btn-danger-soft" id="reset-demo"><i class="fa-solid fa-rotate-left"></i>Reset demo data</button>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

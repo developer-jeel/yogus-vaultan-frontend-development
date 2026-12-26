@@ -1,0 +1,60 @@
+/* ==========================================================
+   Yogu's Vault — theme tokens
+   Themes: violet | wine | ocean | pink   ·   Modes: light | dark
+   Applied through data-theme / data-mode on <html>
+   ========================================================== */
+:root{
+  --violet:#7C4DFF; --wine:#8E1F45; --ocean:#2563EB; --pink:#E83E9B; /* swatches only */
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:24px; --radius-md:18px; --radius-sm:12px;
+  --ease:cubic-bezier(.22,.8,.3,1);
+  --on-primary:#ffffff;
+  --success:#1FA97A; --warning:#E3A008; --danger:#E0455B;
+  --primary-a:color-mix(in srgb,var(--primary) 16%,transparent);
+  --primary-glow:color-mix(in srgb,var(--primary) 38%,transparent);
+  --grad:linear-gradient(135deg,var(--accent) 0%,var(--primary) 50%,var(--deep) 100%);
+  --grad-soft:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--primary) 14%,transparent));
+}
+
+html[data-theme="violet"]{--primary:#7C4DFF;--deep:#5B2ED6;--soft:#E9E1FF;--accent:#C084FC}
+html[data-theme="wine"]  {--primary:#8E1F45;--deep:#661230;--soft:#F6DDE5;--accent:#D9A066}
+html[data-theme="ocean"] {--primary:#2563EB;--deep:#1741A6;--soft:#DCEBFF;--accent:#22C7D6}
+html[data-theme="pink"]  {--primary:#E83E9B;--deep:#C92383;--soft:#F9DCEB;--accent:#B794F4}
+
+html[data-theme="violet"][data-mode="light"]{--bg:#F9F7FF}
+html[data-theme="violet"][data-mode="dark"] {--bg:#141026}
+html[data-theme="wine"][data-mode="light"]  {--bg:#FFF8F8}
+html[data-theme="wine"][data-mode="dark"]   {--bg:#1C0D13}
+html[data-theme="ocean"][data-mode="light"] {--bg:#F5F9FF}
+html[data-theme="ocean"][data-mode="dark"]  {--bg:#0A1224}
+html[data-theme="pink"][data-mode="light"]  {--bg:#FFF8FC}
+html[data-theme="pink"][data-mode="dark"]   {--bg:#1F0F19}
+
+html[data-mode="light"]{
+  color-scheme:light;
+  --text:#292333; --muted:#686273;
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.84);
+  --glass-border:rgba(255,255,255,.8);
+  --line:rgba(41,35,51,.09);
+  --shadow-rgb:70,45,130;
+  --hl:rgba(255,255,255,.95); --hl-soft:rgba(255,255,255,.5);
+  --neu-light:rgba(255,255,255,.95);
+  --soft-ui:var(--soft);
+  --scrim:rgba(30,20,60,.55);
+  --field:rgba(255,255,255,.7);
+  --viewer-bg:rgba(14,10,28,.94);
+}
+html[data-mode="dark"]{
+  color-scheme:dark;
+  --text:#F5F2FA; --muted:#B7B0C6;
+  --glass:rgba(255,255,255,.065); --glass-strong:rgba(34,28,56,.82);
+  --glass-border:rgba(255,255,255,.14);
+  --line:rgba(255,255,255,.1);
+  --shadow-rgb:0,0,0;
+  --hl:rgba(255,255,255,.22); --hl-soft:rgba(255,255,255,.07);
+  --neu-light:rgba(255,255,255,.05);
+  --soft-ui:color-mix(in srgb,var(--primary) 24%,var(--bg));
+  --scrim:rgba(4,2,12,.72);
+  --field:rgba(255,255,255,.06);
+  --viewer-bg:rgba(6,4,14,.96);
+}
